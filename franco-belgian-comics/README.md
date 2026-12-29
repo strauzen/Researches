@@ -20,6 +20,14 @@ An author is in if they pass at least one test. More passes mean more weight.
 - **2020s:** works launched since 2020 need two of three early signals: 200,000 copies sold, a place on one of the fan lists, or a major prize (Angoulême, ACBD critics, Fnac France Inter). They are provisional and not in the total.
 - **Decade:** authors are filed by the decade their landmark series began.
 
+## Relevance score
+
+The Compare tab ranks everyone from 0 to 100. The score is the page's own way of combining the evidence and has no say in who gets in.
+
+- **Authors:** up to 25 points per test. Honours and popularity count the share of lists. Sales and influence use a log scale, so every doubling adds the same number of points, up to the largest value in the data.
+- **Series:** honours, sales and popularity give up to a third each. Honours are the three that go to a series (Angoulême best album, Brussels mural, *1001 Comics*). Influence is only counted for authors.
+- **Missing figures count as zero,** so those scores are minimums. The ranking marks them.
+
 ## Known limits
 
 - Sales are publisher, press or fan-forum claims from different years, rarely audited. *Valérian* ranges from 2.5 to 10 million depending on the source. The page uses 5.

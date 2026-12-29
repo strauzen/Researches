@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Franco-Belgian comics by decade</title>
-<meta name="claude:search" content="The major Franco-Belgian comics authors and series, from the 1830s to today, chosen by four fixed tests: honours, sales, influence and popularity. Four views: authors by decade, series, a timeline of how long each author mattered, and the selection rules. Search, decade filter and evidence for every author. Bande dessinée, BD, Tintin, Astérix.">
+<meta name="claude:search" content="The major Franco-Belgian comics authors and series, from the 1830s to today, chosen by four fixed tests: honours, sales, influence and popularity. Five views: authors by decade, series, a timeline of how long each author mattered, a comparison that ranks everyone on one relevance scale, and the selection rules. Search, decade filter and evidence for every author. Bande dessinée, BD, Tintin, Astérix.">
 <meta name="description" content="104 major Franco-Belgian comics authors and 92 series from the 1830s to today, chosen by four fixed tests: honours, sales, influence and popularity.">
 <link rel="canonical" href="https://strauzen.github.io/Researches/franco-belgian-comics/">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Researches"><meta property="og:title" content="Franco-Belgian comics, decade by decade">
@@ -24,7 +24,7 @@ p{max-width:64ch;margin:8px 0}a{color:inherit}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--a);outline-offset:2px}
 header{padding:20px var(--pad) 14px}
-.tabs{position:sticky;top:0;z-index:5;background:var(--panel);border-block:2px solid var(--ink);padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{font-size:clamp(14px,4vw,16px)}.tabs{position:sticky;top:0;z-index:5;background:var(--panel);border-block:2px solid var(--ink);padding:0 var(--pad);display:grid;grid-template-columns:repeat(5,auto)}
 .tabs button{min-height:48px;border:0;background:none;font-weight:800;padding:0 4px}
 .tabs [aria-current]{background:var(--ink);color:var(--panel)}
 main,.tools{padding:16px var(--pad) 0}main{padding-bottom:56px}
@@ -88,6 +88,20 @@ main,.tools{padding:16px var(--pad) 0}main{padding-bottom:56px}
 .sWA{--s:var(--wa)}.sW{--s:var(--ink)}.sA{--s:var(--a)}
 .lg{display:grid;gap:6px 18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));font-size:14px;margin:12px 0;padding:0;list-style:none}
 .lg li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center}.lg .tk{margin:0;background:none}
+/* compare */
+:root{--p0:light-dark(#5b3fb5,#8668e0);--p1:light-dark(#27a58c,#2fae92);--p2:light-dark(#a02c64,#b5427c);--p3:light-dark(#b08d12,#b39427)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:360px;margin:12px 0}
+.plot{margin:0 0 14px;padding:10px 0 0}.plot svg{display:block;width:100%;cursor:pointer}
+.plot text{font:700 13px "Nunito Sans",system-ui,sans-serif;fill:var(--ink)}.plot .ax2{fill:var(--dim)}
+.plot .nmx{paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.d{stroke:var(--panel);stroke-width:2}.dWA{fill:var(--wa)}.dW{fill:var(--w);stroke:var(--ink);stroke-width:1.5}.dA{fill:var(--a)}.dZ{fill:var(--p0)}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px;padding:8px 12px;border-top:1px solid var(--rule);line-height:1.35}
+.rk{display:grid;grid-template-columns:34px 1fr auto;gap:0 8px;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);background:none;padding:9px 12px;align-items:baseline}
+.rk:first-child{border-top:0}.rk:hover{background:color-mix(in srgb,var(--a) 9%,transparent)}
+.rk .num{font-size:20px}.rk>.no{color:var(--dim);font-weight:800;font-size:15px}.rk small{font-size:13px;color:var(--dim);font-weight:700}
+.rk .st{grid-column:2/-1;display:flex;gap:2px;height:14px;margin-top:4px;background:linear-gradient(var(--rule),var(--rule)) bottom/100% 1px no-repeat}
+.st i{height:14px}.p0{background:var(--p0)}.p1{background:var(--p1)}.p2{background:var(--p2)}.p3{background:var(--p3)}
+.pk{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0 0 8px;padding:0;font-size:14px;font-weight:700}.pk i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
 /* rules */
 .cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin:16px 0}
 .cards>div{padding:14px}.cards.cards h3{margin:0}.cards .big{font-size:18px;font-weight:800;margin-top:6px}
@@ -127,6 +141,13 @@ dialog::backdrop{background:rgb(10 18 26/.62)}
 <p>“Named by 74 authors” counts later comics authors who cite them as an influence. No source dates those influences, so this page can’t show them rising or falling per decade.</p>
 </section>
 
+<section class="intro" id="i-compare" hidden>
+<h2>Everyone on one scale</h2>
+<p>One score from 0 to 100 combines the evidence, so any two can be compared. Higher means more relevant.</p>
+<div class="sw" role="group" aria-label="What to compare"><button class="btn" data-c="authors">Authors</button><button class="btn" data-c="series">Series</button></div>
+<details><summary>How the score works</summary><p id="how"></p><p>The score is this page’s own way of combining the evidence. It doesn’t decide who is on the list. A missing figure counts as zero, so those scores are minimums.</p></details>
+</section>
+
 <section id="tools" style="margin-top:18px">
 <div class="minb" role="group" aria-label="Minimum copies sold to pass the sales test"><span>Sales minimum</span><button data-m="3">3M</button><button data-m="5">5M</button><button data-m="10">10M</button><button data-m="20">20M</button></div>
 <p id="drop" style="margin:0 0 10px;font-size:14px"></p>
@@ -143,6 +164,7 @@ dialog::backdrop{background:rgb(10 18 26/.62)}
 <p>Everyone here passes at least one of four tests. The sources are frozen at 29 December 2026, so the same rules give the same names.</p>
 <div class="cards" id="cards"></div>
 <h3>The 2020s</h3><p>Nothing this recent can pass tests that reward decades of prizes and influence. Works launched since 2020 need two of three early signals instead: 200,000 copies sold, a place on one of the five fan lists, or a major prize (Angoulême, the ACBD critics, Fnac France Inter). They are provisional and not in the total.</p>
+<h3>The relevance score</h3><p>The Compare tab adds up the same evidence as a score from 0 to 100, to rank everyone on one scale. It has no say in who gets in.</p>
 <h3>Who counts</h3><ul>
 <li>French and Belgian authors, anyone whose key work first appeared in French, and other Europeans adopted by the scene through a Grand Prix or BDGest’s Franco-Belgian top 100. No manga, no American comics.</li>
 <li>For sales, the creators of a series count, and so does whoever drew most of its albums.</li>
@@ -188,11 +210,17 @@ for(const z of S1)z.x=norm([z.t,alias[z.t]||'',...z.au.map(a=>a.n)].join(' '));
 const sof=a=>S1.filter(z=>z.au.includes(a));
 for(const a of D)a.x=norm([a.n,a.s,a.k,...sof(a).map(z=>z.t+' '+(alias[z.t]||''))].join(' '));
 for(const p of P)p.x=norm([p.t,...p.a.map(a=>a[0])].join(' '));
-const st={bar:3,v:'authors',f:0,t:13,q:'',two:false,tl2:true,only:false,so:0};
+const st={bar:3,v:'authors',f:0,t:13,q:'',two:false,tl2:true,only:false,so:0,cmp:'authors',more:false,pick:null};
 // 14 even slots: 0 is everything before 1900, then one per decade (the 1900s stay visible as an empty slot)
 const slot=y=>y<1900?0:Math.floor(y/10)-189,sn=i=>i?1890+i*10+'s':'1800s';
 const all0=()=>st.f==0&&st.t==13,rn=()=>all0()?'all decades':st.f==st.t?sn(st.f)+' only':`${sn(st.f)} to ${sn(st.t)}`;
-const V=['authors','series','timeline','rules'];
+const V=['authors','series','timeline','compare','rules'];
+// relevance score: equal shares per kind of evidence; sales and influence on a doubling (log) scale so giants don't flatten the rest
+const mS=Math.max(...S1.map(z=>z.m),...D.map(a=>a.m)),mI=Math.max(...D.map(a=>a.inf||0)),lg=(x,m)=>Math.log2(1+(x||0))/Math.log2(1+m);
+for(const a of D)a.pt=[a.li.length/6,lg(a.m,mS),lg(a.inf,mI),a.pop/5].map(x=>x*25);
+for(const z of S1)z.pt=[z.h.length/3,lg(z.m,mS),0,z.p/5].map(x=>x*100/3);
+for(const o of[...D,...S1])o.sc=Math.round(o.pt.reduce((x,y)=>x+y,0));
+const HOW={authors:`Each of the four tests gives up to 25 points. Honours: the share of the six lists. Popularity: the share of the five fan lists. Sales and influence: every doubling adds the same number of points, up to the maximum here (${mS} million copies, ${mI} later authors).`,series:`Honours, sales and popularity each give up to a third of the points. Honours are the three that go to a series: an Angoulême best album, a Brussels mural and a place in 1001 Comics. Sales: every doubling adds the same number of points, up to ${mS} million copies. Influence is only counted for authors.`};
 
 const W=['none','one','two','three','four','five','six','seven','eight','nine'];
 function setBar(b){st.bar=b;for(const a of D){a.t=tests(a,b);a.q=a.u?0:cnt(a,b)}for(const z of S1){z.au0=z.au.filter(a=>a.q);z.on=z.au0.length>0&&!(z.au.some(a=>a.u));z.u=z.au.some(a=>a.u);z.only=z.on&&z.m>=b&&z.au0.every(x=>x.q==1&&x.t[1])}
@@ -223,33 +251,62 @@ const axis=`<div class="ax" aria-hidden="true"><div>${[1800,1920,1940,1960,1980,
 const tRow=a=>`<button class="tl sWA" data-a="${D.indexOf(a)}" aria-label="${a.n}, ${R[a.r]}, worked about ${a.on.join(' to ')}${a.ct?`, series continued by others until ${a.ct[1]}`:''}, passes ${a.q} of 4 tests${a.inf?`, named by ${a.inf} authors`:''}"><span class="t"><span class="nm" style="font-size:16px">${a.n} <span class="role ${a.r}">${R[a.r]}</span></span><small>${a.inf>0?`Named by ${a.inf} ${a.inf==1?'author':'authors'}`:''}</small></span>${strip(a)}</button>`;
 
 // outline = everyone at the 3 million minimum, fill = what the other filters leave; heights never rescale
-function range(v,on,has){const se=v=='series',base=se?S1.filter(z=>!z.u):D.filter(a=>!a.u),hit=o=>has(o)&&(se?o.on&&(!on||o.only):o.q>(on?1:0));
- const n=Array.from({length:14},(_,i)=>{const b=base.filter(o=>slot(o.y)==i),p=i==13&&v!='timeline'?P.filter(x=>!b.some(z=>z.t==x.t)):[];return[b.length+p.length,b.filter(hit).length+(on?0:p.filter(has).length),p.length]}),mx=Math.max(...n.map(x=>x[0]));
+function range(v,on,has){const se=isS(),base=se?S1.filter(z=>!z.u):D.filter(a=>!a.u),hit=o=>has(o)&&(se?o.on&&(!on||o.only):o.q>(on?1:0));
+ const n=Array.from({length:14},(_,i)=>{const b=base.filter(o=>slot(o.y)==i),p=i==13&&v!='timeline'&&v!='compare'?P.filter(x=>!b.some(z=>z.t==x.t)):[];return[b.length+p.length,b.filter(hit).length+(on?0:p.filter(has).length),p.length]}),mx=Math.max(...n.map(x=>x[0]));
  $('bs').innerHTML=n.map(([a,m,p],i)=>a?`<span class="${i>=st.f&&i<=st.t?'in1':''} ${p?'pv':''}" style="--h:${Math.max(5,a/mx*48)}px;--m:${m/a*100}%;${tn(i?1890+i*10:1890)}"></span>`:'<span class="zero">0</span>').join('');
  $('rg').style.setProperty('--f',st.f);$('rg').style.setProperty('--to',st.t);
  for(const[k,x]of[['rf',st.f],['rt',st.t]]){$(k).value=x;$(k).setAttribute('aria-valuetext',sn(x))}
  $('rec').setAttribute('aria-pressed',st.f==12&&st.t==13)}
 $('tc').innerHTML=[0,4,7,10,13].map(i=>`<span style="left:${(i+.5)/14*100}%">${sn(i)}</span>`).join('');
 
+const isS=()=>st.v=='series'||st.v=='compare'&&st.cmp=='series';
+const nmOf=o=>o.t&&o.w?o.t:o.n,ref=o=>S1.includes(o)?`data-z="${S1.indexOf(o)}"`:`data-a="${D.indexOf(o)}"`;
+const byS=(a,b)=>b.sc-a.sc||a.y-b.y;
+function compare(L,se){if(!L.length)return'';const l=L.slice().sort(byS),show=st.more?l:l.slice(0,30);
+ const gap=o=>[!o.m&&'no sales figure',!se&&o.inf==null&&'influence not checked'].filter(Boolean).join(', ');
+ return`<div class="panel plot"><div id="pl"></div><div class="cap" id="cap"></div></div>
+ ${se?'':'<ul class="pk"><li><svg width="14" height="14" style="vertical-align:-2px"><circle class="dWA" cx="7" cy="7" r="5.5"/></svg> Writer-artist</li><li><svg width="14" height="14" style="vertical-align:-2px"><path class="dW" d="M7 1l6 12H1z"/></svg> Writer</li><li><svg width="14" height="14" style="vertical-align:-2px"><path class="dA" d="M2 2h10v10H2z"/></svg> Artist</li></ul>'}
+ <h2 style="margin:24px 0 8px">Ranking${all0()?'':', '+rn()}</h2><ul class="pk" aria-label="Parts of the score">${T.map((t,i)=>se&&i==2?'':`<li><i class="p${i}"></i>${t}</li>`).join('')}</ul>
+ <div class="panel">${show.map(o=>`<button class="rk" ${ref(o)} aria-label="${nmOf(o)}, score ${o.sc} of 100: ${T.map((t,i)=>se&&i==2?'':`${t.toLowerCase()} ${Math.round(o.pt[i])}`).filter(Boolean).join(', ')}"><span class="no">${1+l.findIndex(x=>x.sc==o.sc)}</span><span><b>${nmOf(o)}</b> <small>${o.y}${gap(o)?', '+gap(o):''}</small></span><span class="num">${o.sc}</span><span class="st">${o.pt.map((p,i)=>p?`<i class="p${i}" style="width:${p}%"></i>`:'').join('')}</span></button>`).join('')}</div>
+ ${l.length>show.length?`<p><button class="btn" data-more>Show all ${l.length}</button></p>`:''}`}
+function plot(L,se){const w=$('pl').clientWidth,wide=w>700,hh=wide?460:380,l=30,rr=12,t=10,b=26,l0=L.slice().sort(byS),n=st.t+1-st.f;
+ const px=y=>l+Math.max(0,Math.min(1,((y<1900?(y-1800)/100:1+(y-1900)/10)-st.f)/n))*(w-l-rr),py=v=>t+(1-v/90)*(hh-t-b);
+ const pos=l0.map(o=>[px(o.y+.5),py(o.sc)]),boxes=[],hit=(A,B)=>A[0]<B[2]&&A[2]>B[0]&&A[1]<B[3]&&A[3]>B[1];
+ // greedy labels, highest score first; a label is dropped rather than overlapped
+ let lab='';l0.forEach((o,i)=>{if(boxes.length>=(wide?60:24))return;const s=se?nmOf(o):o.s,W=s.length*7.3+4,[x,y]=pos[i];
+  for(const[bx,by]of[[x+8,y-8],[x-8-W,y-8],[x-W/2,y-24],[x-W/2,y+8],[x-10,y-23],[x-W+10,y-23],[x-10,y+7],[x-W+10,y+7]]){const B=[bx,by,bx+W,by+16];if(B[0]<l||B[2]>w||B[1]<0||B[3]>hh-b)continue;
+   if(boxes.some(c=>hit(B,c))||pos.some(([a,c],k)=>k!=i&&hit(B,[a-5,c-5,a+5,c+5])))continue;boxes.push(B);lab+=`<text class="nmx" x="${bx+2}" y="${by+12}">${s}</text>`;break}});
+ const dot=(o,x,y,k=5)=>se?`<circle class="d dZ" cx="${x}" cy="${y}" r="${k}"/>`:o.r=='WA'?`<circle class="d dWA" cx="${x}" cy="${y}" r="${k}"/>`:o.r=='W'?`<path class="d dW" d="M${x} ${y-k-1}l${k+1} ${2*k+1}h${-2*k-2}z"/>`:`<path class="d dA" d="M${x-k} ${y-k}h${2*k}v${2*k}h${-2*k}z"/>`;
+ const step=n>8?(wide?2:3):n>5&&!wide?2:1,ticks=[];for(let i=st.f;i<=st.t;i++)if((st.t-i)%step==0)ticks.push(`<text class="ax2" text-anchor="middle" x="${l+(i-st.f+.5)/n*(w-l-rr)}" y="${hh-8}">${sn(i)}</text>`);
+ const grid=[0,20,40,60,80].map(v=>`<path d="M${l} ${py(v)}H${w-rr}" stroke="var(--rule)"/><text class="ax2" text-anchor="end" x="${l-6}" y="${py(v)+4}">${v}</text>`).join('');
+ const say=(o,i)=>{let ex='';if(o){const[x,y]=pos[i];ex=(se?'':`<path d="M${px(o.on[0])} ${y}H${px(o.on[1]+1)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`)+dot(o,x,y,8)+`<text class="nmx" x="${Math.min(Math.max(x,l+60),w-70)}" y="${y>40?y-13:y+24}" text-anchor="middle" style="font-size:15px">${nmOf(o)}</text>`}
+  $('pick').innerHTML=ex;$('lab').style.opacity=o?.25:1;$('cap').innerHTML=o?`<span><b>${nmOf(o)}</b>: ${o.sc} of 100<br><small style="font-size:14px">${se?o.w+', '+o.y:`At work ${o.on[0]} to ${o.on[1]==2026?'today':o.on[1]}`}</small></span><button class="btn" ${ref(o)}>Details</button>`:`<span style="font-size:15px">${se?'Each dot is a series, placed at its first year.':'Each mark is an author, placed where their landmark series began.'} Tap one to see who it is.</span>`};
+ $('pl').innerHTML=`<svg viewBox="0 0 ${w} ${hh}" height="${hh}" role="img" aria-label="Chart of ${l0.length} ${se?'series':'authors'} by year and relevance score. The ranking below has the same information.">${grid}${ticks.join('')}${l0.map((o,i)=>dot(o,...pos[i])).reverse().join('')}<g id="lab">${lab}</g><g id="pick"></g></svg>`;
+ const near=e=>{const q=$('pl').getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top;let k=-1,m=30*30;pos.forEach(([a,c],i)=>{const g=(a-x)**2+(c-y)**2;if(g<m){m=g;k=i}});return k};
+ const k0=l0.indexOf(st.pick);say(l0[k0],k0);
+ $('pl').onclick=e=>{const k=near(e);st.pick=l0[k]||null;say(l0[k],k)};$('pl').onpointermove=e=>{if(e.pointerType!='mouse')return;const k=near(e);if(k>=0&&l0[k]!=st.pick){st.pick=l0[k];say(l0[k],k)}}}
+let rw=innerWidth;addEventListener('resize',()=>{if(st.v=='compare'&&innerWidth!=rw)draw();rw=innerWidth});
+
 function draw(){
  for(const b of $('tabs').children)b.dataset.v==st.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  const v=st.v,ru=v=='rules',busy=!all0()||st.q;
- $('hero').hidden=v!='authors'||!!st.q;$('i-series').hidden=v!='series'||!!st.q;$('i-timeline').hidden=v!='timeline';
- $('tools').hidden=$('out').hidden=ru;$('rules').hidden=!ru;$('key').hidden=v!='authors';$('srt').hidden=v!='series';$('srt').style.display=v=='series'?'flex':'none';
+ $('hero').hidden=v!='authors'||!!st.q;$('i-series').hidden=v!='series'||!!st.q;$('i-timeline').hidden=v!='timeline';$('i-compare').hidden=v!='compare';
+ $('tools').hidden=$('out').hidden=ru;$('rules').hidden=!ru;$('key').hidden=v!='authors';const se=isS();for(const b of document.querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c==st.cmp);$('how').textContent=HOW[st.cmp];$('srt').hidden=v!='series';$('srt').style.display=v=='series'?'flex':'none';
  if(ru)return;
- $('opt').textContent=v=='series'?'Sales only':'2+ tests';const on=v=='series'?st.only:v=='timeline'?st.tl2:st.two;$('opt').setAttribute('aria-pressed',on);
+ $('opt').textContent=se?'Sales only':'2+ tests';const on=se?st.only:v=='timeline'?st.tl2:st.two;$('opt').setAttribute('aria-pressed',on);
  $('clr').hidden=!busy;
  const q=norm(st.q.trim()),has=o=>!q||o.x.includes(q),ok=o=>slot(o.y)>=st.f&&slot(o.y)<=st.t&&has(o);
- const pv=v=='timeline'?[]:!on||v=='series'&&!st.only?P.filter(ok):[];
- const src=(v=='series'?S1.filter(z=>z.on):D.filter(a=>a.q)).filter(ok),un=on||v=='timeline'?[]:(v=='series'?S1:D).filter(o=>o.u&&ok(o)),L=src.filter(o=>!on||(v=='series'?o.only:o.q>1));
+ const pv=v=='timeline'||v=='compare'?[]:!on||v=='series'&&!st.only?P.filter(ok):[];
+ const src=(se?S1.filter(z=>z.on):D.filter(a=>a.q)).filter(ok),un=on||v=='timeline'||v=='compare'?[]:(v=='series'?S1:D).filter(o=>o.u&&ok(o)),L=src.filter(o=>!on||(se?o.only:o.q>1));
  range(v,on,has);
- const word=v=='series'?'series':'author';const pl=(n,w)=>`${n} ${w=='series'||n==1?w:w+'s'}`;
+ const word=se?'series':'author';const pl=(n,w)=>`${n} ${w=='series'||n==1?w:w+'s'}`;
  $('live').textContent=(L.length?pl(L.length,word):'')+(pv.length?(L.length?', plus ':'')+`${pv.length} provisional ${pv.length==1?'work':'works'}`:'')+(un.length?`${L.length||pv.length?', plus ':''}${un.length} unverified`:'')||`No ${word}${word=='author'?'s':''} shown`;
  $('live').textContent=`${rn()[0].toUpperCase()+rn().slice(1)}: ${$('live').textContent.replace(/^No/,'no')}`;
  let h='';
  if(v=='series'&&st.so){const l=L.slice().sort(st.so==1?(a,b)=>b.m-a.m:(a,b)=>b.p-a.p||b.m-a.m);
   const g=st.so==1?[['250 million and up',z=>z.m>=250],['50 to 100 million',z=>z.m>=50&&z.m<250],['10 to 25 million',z=>z.m>=10&&z.m<50],['3 to 9 million',z=>z.m>=3&&z.m<10],['Under 3 million',z=>z.m>0&&z.m<3],['No figure found',z=>!z.m]]:[5,4,3,2,1,0].map(n=>[n?`On ${n} of 5 fan lists`:'On no fan list read',z=>z.p==n]);
   h=g.map(([t,f])=>[t,l.filter(f)]).filter(x=>x[1].length).map(([t,r])=>`<section class="grp" style="${tn(2020)}"><div class="gh"><h2 class="num" style="font-size:24px;padding:5px 0">${t}</h2><span>${r.length}</span></div><div class="panel two">${r.map(zRow).join('')}</div></section>`).join('');
+ }else if(v=='compare'){h=compare(L,se);
  }else if(v=='timeline'){h=L.length?`${all0()?'':'<p>Filed by the decade their landmark series began. Many worked before and after it.</p>'}<div class="panel">${axis}${L.map(tRow).join('')}</div>`:'';
   if(st.tl2&&!q){const o=src.filter(a=>a.q<2);if(o.length)h+=`<p>${o.length} more ${o.length==1?'author':'authors'} ${all0()?'pass one test, including everyone since 2000':`from the ${rn().replace(' only','')} ${o.length==1?'passes':'pass'} one test`}. <button class="btn" data-all>Show all</button></p>`}
   if(st.f==13)h='<p>Works from the 2020s are too recent for a timeline. See the Authors tab.</p>';
@@ -264,7 +321,8 @@ function draw(){
  if(low.length)h+=`<div class="panel fact"><b>Hidden by your sales minimum</b><p>${low.map(a=>`${a.n} (${a.k}, ${million(a.m)})`).join('; ')}.</p></div>`;
  const miss=q?NM.filter(m=>norm(m[0]+' '+m[1]).includes(q)):[];
  if(miss.length)h+=`<div class="panel fact"><b>Just missed the list</b>${miss.map(m=>`<p>${m[0]} (${m[1]}): ${m[2]}.</p>`).join('')}</div>`;
- $('out').innerHTML=h||`<p>Nothing matches. ${v=='timeline'&&st.tl2?'<button class="btn" data-all>Include authors with one test</button>':'Try another spelling, or clear the filters.'}</p>`;
+ $('out').innerHTML=h||`<p>Nothing matches. ${v=='timeline'&&st.tl2||v=='compare'&&on?'<button class="btn" data-all>Show all</button>':'Try another spelling, or clear the filters.'}</p>`;
+ if(v=='compare'&&L.length)plot(L,se);
 }
 
 // detail sheet
@@ -278,12 +336,12 @@ const and=l=>l.length<2?l[0]:l.slice(0,-1).join(', ')+' and '+l.at(-1);
 function sheet(k,i){let h;
  if(k=='a'){const a=D[i],z=sof(a),co=[...new Set(z.flatMap(s=>s.au))].filter(x=>x!=a);
   h=`<h2 id="dt">${a.n}</h2><p><span class="role ${a.r}">${R[a.r]}</span> ${a.c}</p><p>${a.u?`<b>Unverified.</b> Would be on the list if sales of ${st.bar} million or more were confirmed.`:a.q?`<b>Passes ${a.q} of 4 tests:</b> ${and(T.filter((_,j)=>a.t[j]).map(s=>s.toLowerCase()))}.`:`<b>Hidden at your sales minimum</b> of ${st.bar} million.`}${a.t[0]&&a.li.length<3?' One honour is enough for work from before 1945.':''}</p>
-  <div class="ts">${T.map((t,j)=>{const[s,f]=status[j](a);return`<div class="${a.t[j]?'y':''}"><strong>${t}</strong><em>${a.t[j]?'Passed':f}</em>${s}</div>`}).join('')}</div>
+  ${a.u?'':`<p>Relevance score: <b>${a.sc} of 100</b>, number ${1+D.filter(x=>!x.u&&x.sc>a.sc).length} of ${D.filter(x=>!x.u).length} authors.</p>`}<div class="ts">${T.map((t,j)=>{const[s,f]=status[j](a);return`<div class="${a.t[j]?'y':''}"><strong>${t}</strong><em>${a.t[j]?'Passed':f}</em>${s}</div>`}).join('')}</div>
   <h3>${a.u?'Key series':'Series that got them here'}</h3><div class="lk">${z.map(link).join('')}</div>
   <h3>Their timeline</h3><div>${axis.replace('class="ax"','class="ax" style="position:static;padding:0"')}${strip(a)}</div><p style="font-size:14px">At work about ${a.on[0]} to ${a.on[1]==2026?'today':a.on[1]}.${a.ct?` Series carried on by others${a.ct[1]==2026?' to today':` until ${a.ct[1]}`}.`:''}${a.h.length?` Honours: ${a.h.slice().sort().join(', ')}.`:''}</p>
   ${co.length?`<h3>Shares a series with</h3><div class="lk">${co.map(al).join('')}</div>`:''}`}
  if(k=='z'){const z=S1[i];h=`<h2 id="dt">${z.t}</h2><p>${z.w}, since ${z.y}</p>${z.m?`<p><span class="num" style="font-size:28px">${million(z.m)}</span> copies sold. <a href="${U[z.src][1]}">${U[z.src][0]}</a></p>`:'<p>No sales figure found.</p>'}
-  <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
+  <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.u?'':`<p>Relevance score: <b>${z.sc} of 100</b>, number ${1+S1.filter(x=>!x.u&&x.sc>z.sc).length} of ${S1.filter(x=>!x.u).length} series.</p>`}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
  if(k=='p'){const p=P[i];h=`<h2 id="dt">${p.t}</h2><p>${p.w}, ${p.y}</p><p><b>Provisional:</b> has ${[p.sale,p.fan,p.prize].filter(Boolean).length} of 3 early signals.</p><div class="ts"><div class="${p.sale?'y':''}"><strong>Sales</strong><em>${p.sale?'Yes':'No data'}</em>${p.sale?`<a href="${p.url}">${p.sale} sold</a>`:'No figure confirmed'}</div><div class="${p.fan?'y':''}"><strong>Fan lists</strong><em>${p.fan?'Yes':'No'}</em>${p.fan||'None read'}</div><div class="${p.prize?'y':''}" style="grid-column:1/-1"><strong>Major prize</strong><em>${p.prize?'Yes':'None found'}</em>${p.prize||''}</div></div><h3>Authors</h3>${p.a.map(([n,r])=>`<p>${n} <span class="role ${r}">${R[r]}</span></p>`).join('')}`}
  $('dc').innerHTML=h;$('bk').style.visibility=hist.length>1?'':'hidden';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const go=(k,i)=>{hist.push([k,i]);sheet(k,i)};
@@ -298,8 +356,8 @@ $('rf').oninput=e=>{st.f=+e.target.value;st.t=Math.max(st.t,st.f);draw()};$('rt'
 $('rec').onclick=()=>{st.f=12;st.t=13;draw()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  for(const k of['a','z','p'])if(s[k]!=null)return go(k,+s[k]);
- if(s.v)view(s.v,1);else if(s.m){setBar(+s.m);draw();try{localStorage.setItem('bar',s.m)}catch{}}else if('all'in s){st.two=st.tl2=false;draw()}});
-$('opt').onclick=()=>{const k=st.v=='series'?'only':st.v=='timeline'?'tl2':'two';st[k]=!st[k];draw()};
+ if(s.v)view(s.v,1);else if(s.m){setBar(+s.m);draw();try{localStorage.setItem('bar',s.m)}catch{}}else if(s.c){st.cmp=s.c;st.more=false;st.pick=null;draw()}else if('more'in s){st.more=true;draw()}else if('all'in s){st.two=st.tl2=st.only=false;draw()}});
+$('opt').onclick=()=>{const k=isS()?'only':st.v=='timeline'?'tl2':'two';st[k]=!st[k];draw()};
 $('clr').onclick=()=>{st.f=0;st.t=13;st.q=$('q').value='';draw();$('q').focus()};
 $('q').oninput=e=>{st.q=e.target.value;draw()};$('so').onchange=e=>{st.so=+e.target.value;draw()};
 addEventListener('hashchange',()=>view(location.hash.slice(1)));
