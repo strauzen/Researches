@@ -22,11 +22,13 @@ An author is in if they pass at least one test. More passes mean more weight.
 
 ## Relevance score
 
-The Compare tab ranks everyone from 0 to 100. The score is the page's own way of combining the evidence and has no say in who gets in.
+The Compare tab puts everyone on one scale from 0 to 100. The weighting is the page's own choice and has no say in who gets in.
 
 - **Authors:** up to 25 points per test. Honours and popularity count the share of lists. Sales and influence use a log scale, so every doubling adds the same number of points, up to the largest value in the data.
-- **Series:** honours, sales and popularity give up to a third each. Honours are the three that go to a series (Angoulême best album, Brussels mural, *1001 Comics*). Influence is only counted for authors.
-- **Missing figures count as zero,** so those scores are minimums. The ranking marks them.
+- **Series:** honours, sales and popularity give up to a third each. Honours are the three that go to a series (Angoulême best album, Brussels mural, *1001 Comics*). Influence is only counted for authors, so the two kinds of score can't be compared.
+- **Missing figures count as zero,** so those scores are minimums and shown as "52+". Series with no evidence at all get no score.
+- **Tiers, not ranks:** 60 and up, 46 to 59, 30 to 45, under 30. A sales figure off by a factor of two moves a score by several points, so small gaps mean little. Six other ways of scoring kept 8 or 9 of the same top 10 names.
+- **Not adjusted for age:** older authors have had more time to collect honours and influence. The page shows each author's place within their own decade instead.
 
 ## Known limits
 
