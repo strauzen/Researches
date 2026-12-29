@@ -1,6 +1,6 @@
 # Researches
 
-Monorepo of AI-made research on hobby topics. Each top-level folder except `assets/` is one research, served by GitHub Pages from `main` at `https://strauzen.github.io/researches/<folder>/`. A push to `main` is a release.
+Monorepo of AI-made research on hobby topics. Each top-level folder except `assets/` is one research, served by GitHub Pages from `main` at `https://strauzen.github.io/Researches/<folder>/`. A push to `main` is a release.
 
 ## Rules for every research
 

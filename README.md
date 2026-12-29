@@ -2,7 +2,7 @@
 
 AI-made research on hobby topics, published as pages you can explore.
 
-**Browse them at <https://strauzen.github.io/researches/>**
+**Browse them at <https://strauzen.github.io/Researches/>**
 
 | Research | What it answers | Updated |
 |---|---|---|

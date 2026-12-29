@@ -1,6 +1,6 @@
 # Franco-Belgian comics, decade by decade
 
-**Page:** <https://strauzen.github.io/researches/franco-belgian-comics/>
+**Page:** <https://strauzen.github.io/Researches/franco-belgian-comics/>
 
 Who are the major Franco-Belgian comics authors of each decade, and which series made them matter? The list has 104 authors and 92 series, plus 5 provisional works from the 2020s and 7 authors whose sales could not be verified. Sources are frozen at 29 December 2026.
 
