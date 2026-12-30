@@ -121,6 +121,11 @@ dialog::backdrop{background:rgb(10 18 26/.62)}
 .ts{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);gap:2px;background:var(--ink);margin-top:14px}
 .ts>div{background:var(--panel);padding:10px;font-size:15px;line-height:1.35}.ts .y{background:var(--ink);color:var(--panel);outline:1px solid var(--panel);outline-offset:-4px}
 .ts strong{display:block;font-size:16px}.ts em{font-style:normal;font-weight:800;font-size:13px;display:block;margin:2px 0 4px}
+.cv,.cn{display:none}.cov .cn{display:block}
+.cov .zr{grid-template-columns:50px 1fr auto}
+.cov .cv{display:grid;place-items:center;position:relative;width:50px;height:68px;border:1.5px solid var(--ink);border-radius:2px;background:var(--t);font:22px "Lilita One","Arial Black",sans-serif;overflow:hidden}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bigc{display:none}.cov .bigc{display:block;margin:12px 0}.bigc img{display:block;max-width:150px;max-height:210px;border:2px solid var(--ink)}.bigc figcaption{font-size:14px;margin-top:4px}
 .ext{display:inline-flex;align-items:center;text-decoration:none}.ext::after{content:"↗";margin-left:8px}
 .lk{display:grid;gap:6px}.lk button{min-height:46px;text-align:left;border:2px solid var(--ink);border-radius:4px;background:none;padding:6px 12px;line-height:1.3}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -164,6 +169,7 @@ dialog::backdrop{background:rgb(10 18 26/.62)}
 <div class="live"><span id="live" aria-live="polite"></span><span style="white-space:nowrap;flex:none"><button id="rec" aria-pressed="false">Since 2010</button> <button id="clr" hidden>Clear</button></span></div>
 </section>
 <ul class="key" id="key" style="margin:0 0 14px"><li class="role WA">Writer-artist</li><li class="role W">Writer</li><li class="role A">Artist</li><li><span class="sq" style="display:inline-grid;vertical-align:-1px"><i class="y"></i><i></i><i></i><i></i></span> Honours, sales, influence, popularity. Empty means missed or no data: tap a name to see which.</li></ul>
+<p class="cn" id="cn" hidden>Covers load from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> and belong to their publishers and artists. A letter means it has none.</p>
 <div id="out"></div>
 
 <section id="rules" class="txt" hidden>
@@ -619,6 +625,59 @@ const B={
   "Zig et Puce":"1086-BD-Zig-et-Puce-Hachette"
 };
 
+// Covers shown from Open Library, never stored here: title -> Open Library edition id, or an album ISBN
+const C={
+  "Thorgal":"OL12608193M",
+  "Astérix":"0752866052",
+  "Blacksad":"OL8864289M",
+  "Le Grand Pouvoir du Chninkel":"OL9064522M",
+  "Tintin":"OL8406416M",
+  "Lucky Luke":"2205003070",
+  "Corto Maltese":"OL27204476M",
+  "Largo Winch":"OL8940463M",
+  "Les Schtroumpfs":"OL8940361M",
+  "Gaston":"OL25428472M",
+  "Spirou et Fantasio":"OL30690203M",
+  "Blake et Mortimer":"OL8986220M",
+  "Blueberry":"OL28117485M",
+  "Valérian et Laureline":"OL12451105M",
+  "Titeuf":"OL8933513M",
+  "Le Petit Spirou":"OL36665466M",
+  "Persepolis":"OL39067201M",
+  "L’Incal":"OL32550415M",
+  "Les Cités obscures":"OL1996067M",
+  "Lanfeust de Troy":"OL9004917M",
+  "Yoko Tsuno":"OL8940382M",
+  "Yakari":"OL33260586M",
+  "Les Tuniques bleues":"OL47708254M",
+  "Suske en Wiske":"OL21949158M",
+  "Kid Paddle":"OL12607182M",
+  "Le Chat":"OL25427507M",
+  "Michel Vaillant":"OL8986237M",
+  "L’Agent 212":"2800107545",
+  "Boule et Bill":"280010032X",
+  "Iznogoud":"9782205040555",
+  "Quai d’Orsay":"9782205061321",
+  "Les Vieux Fourneaux":"9782505019930",
+  "Elfes / Le Monde d’Aquilon":"9782302027190",
+  "Les Sisters":"9782350784953",
+  "L’Élève Ducobu":"2803612984",
+  "Les Profs":"2912715245",
+  "C’était la guerre des tranchées":"2203359056",
+  "Silence":"2203334037",
+  "Tom-Tom et Nana":"270094027X",
+  "Freddy Lombard":"2731612150",
+  "Zig et Puce":"2737654785",
+  "Mortelle Adèle":"9791027602377",
+  "Marsupilami":"9782354260712",
+  "Chlorophylle":"2803603802",
+  "Les Femmes en blanc":"2800114800",
+  "Les Petits Hommes":"2800109726",
+  "Ric Hochet":"2803614790",
+  "Buck Danny":"9782800147734",
+  "Cubitus":"2803607379"
+};
+
 const $=i=>document.getElementById(i),R={WA:'Writer-artist',W:'Writer',A:'Artist'},T=['Honours','Sales','Influence','Popularity'];
 const LL={A:'Angoulême Grand Prix',M:'Grand Prix Saint-Michel',F:'Angoulême best album',E:'Eisner Hall of Fame',W:'Brussels mural',K:'1001 Comics'};
 const D=raw.map(([n,s,r,c,y,k,on,li,m=0,src=0,inf=null,pop=0,h=[],ct,u])=>{
@@ -680,7 +739,10 @@ const desc=a=>{const z=sof(a).find(z=>norm(a.k).startsWith(norm(z.t)))||sof(a)[0
 const aRow=a=>`<button class="rw q${a.q}" data-a="${D.indexOf(a)}"><span><span class="nm">${a.n}</span><br><span class="l2">${a.k}</span><span class="l3"><span class="role ${a.r}">${R[a.r]}</span></span></span>${a.u?`<span class="mk">${a.u[0]?a.u[2]||'Claim only':'No figure'}</span>`:mk(a.q,4,a.t)}</button>`;
 const pRow=p=>`<button class="rw q1" data-p="${P.indexOf(p)}"><span><span class="nm">${p.t}</span><br><span class="l2">${p.w}, ${p.y}</span>${p.a.map(([n,r])=>`<span class="l3">${n} <span class="role ${r}">${R[r]}</span></span>`).join('')}</span><span class="mk">Provisional</span></button>`;
 const fig=z=>z.u?`<span class="mk">${z.au.find(a=>a.u).u[0]?z.au.find(a=>a.u).u[2]||'Claim only':'No figure'}</span>`:z.m?`<span class="fig"><span class="num ${z.m>=100?'m3':z.m>=10?'m2':''}">${z.m>=1?z.m+'M':z.m*1000+'k'}</span>sold</span>`:'<span></span>';
-const zRow=z=>`<button class="rw" data-z="${S1.indexOf(z)}"><span><span class="nm">${z.t}</span><br><span class="l2">${z.w}, ${z.y}</span><br><span style="font-size:15px;font-weight:700">${z.au.map(x=>x.s).join(', ')}</span></span>${fig(z)}</button>`;
+// covers stay on Open Library's server, which offers them for display on public pages
+const cvs=z=>{const k=C[z.t];return k&&`https://covers.openlibrary.org/b/${k[0]=='O'?'olid':'isbn'}/${k}-M.jpg?default=false`};
+const cvi=(z,alt='')=>`<img src="${cvs(z)}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer">`;
+const zRow=z=>`<button class="rw zr" data-z="${S1.indexOf(z)}"><span class="cv" style="${tn(dec(z.y))}" aria-hidden="true">${norm(z.t).replace(/^(les?|la|l|de) /,'')[0].toUpperCase()}${cvs(z)?cvi(z):''}</span><span><span class="nm">${z.t}</span><br><span class="l2">${z.w}, ${z.y}</span><br><span style="font-size:15px;font-weight:700">${z.au.map(x=>x.s).join(', ')}</span></span>${fig(z)}</button>`;
 const grp=(d,n,html,cls='',two='two')=>`<section class="grp ${cls}" style="${tn(d)}"><div class="gh"><h2 class="num">${dn(d)}</h2><span>${n}</span></div><div class="panel ${two}">${html}</div></section>`;
 const X=y=>(y<1900?(y-1800)/100:1+(Math.min(y,2030)-1900)/10)/14*100;
 const strip=a=>{const seg=(x,y,c)=>`<i class="${c}" style="left:${X(x)}%;width:${Math.max(1,X(y)-X(x))}%"></i>`;const cs=a.ct&&Math.max(a.ct[0],a.on[1]);
@@ -739,7 +801,7 @@ function draw(){
  for(const b of $('tabs').children)b.dataset.v==st.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  const v=st.v,ru=v=='rules',busy=!all0()||st.q;
  $('hero').hidden=v!='authors'||!!st.q;$('i-series').hidden=v!='series'||!!st.q;$('i-timeline').hidden=v!='timeline';$('i-compare').hidden=v!='compare';
- $('tools').hidden=$('out').hidden=ru;$('rules').hidden=!ru;$('key').hidden=v!='authors';const se=isS();for(const b of document.querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c==st.cmp);const cp=v=='compare';document.querySelector('header p').hidden=cp;$('fb').setAttribute('aria-expanded',!!st.flt);if(cp&&!st.flt)$('tools').hidden=true;$('srt').hidden=v!='series';$('srt').style.display=v=='series'?'flex':'none';
+ $('tools').hidden=$('out').hidden=ru;$('rules').hidden=!ru;$('key').hidden=v!='authors';const se=isS();for(const b of document.querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c==st.cmp);const cp=v=='compare';document.querySelector('header p').hidden=cp;$('fb').setAttribute('aria-expanded',!!st.flt);if(cp&&!st.flt)$('tools').hidden=true;$('srt').hidden=$('cn').hidden=v!='series';$('srt').style.display=v=='series'?'flex':'none';
  if(ru)return;
  $('opt').textContent=se?'Sales only':'2+ tests';const on=se?st.only:v=='timeline'?st.tl2:st.two;$('opt').setAttribute('aria-pressed',on);
  $('clr').hidden=!busy;
@@ -790,7 +852,7 @@ function sheet(k,i){let h;
   <h3>${a.u?'Key series':'Series that got them here'}</h3><div class="lk">${z.map(link).join('')}</div>
   <h3>Their timeline</h3><div>${axis.replace('class="ax"','class="ax" style="position:static;padding:0"')}${strip(a)}</div><p style="font-size:14px">At work about ${a.on[0]} to ${a.on[1]==2026?'today':a.on[1]}.${a.ct?` Series carried on by others${a.ct[1]==2026?' to today':` until ${a.ct[1]}`}.`:''}${a.h.length?` Honours: ${a.h.slice().sort().join(', ')}.`:''}</p>
   ${co.length?`<h3>Shares a series with</h3><div class="lk">${co.map(al).join('')}</div>`:''}`}
- if(k=='z'){const z=S1[i];h=`<h2 id="dt">${z.t}</h2><p>${z.w}, since ${z.y}</p>${z.m?`<p><span class="num" style="font-size:28px">${million(z.m)}</span> copies sold. <a href="${U[z.src][1]}">${U[z.src][0]}</a></p>`:'<p>No sales figure found.</p>'}
+ if(k=='z'){const z=S1[i];h=`<h2 id="dt">${z.t}</h2>${cvs(z)?`<figure class="bigc">${cvi(z,'Cover of one '+z.t+' album')}<figcaption>Cover from <a href="https://openlibrary.org/${C[z.t][0]=='O'?'books':'isbn'}/${C[z.t]}" target="_blank" rel="noopener">Open Library</a></figcaption></figure>`:''}<p>${z.w}, since ${z.y}</p>${z.m?`<p><span class="num" style="font-size:28px">${million(z.m)}</span> copies sold. <a href="${U[z.src][1]}">${U[z.src][0]}</a></p>`:'<p>No sales figure found.</p>'}
   <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.u?'':scoreLine(z)}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}${bdt(z)}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
  if(k=='p'){const p=P[i];h=`<h2 id="dt">${p.t}</h2><p>${p.w}, ${p.y}</p><p><b>Provisional:</b> has ${[p.sale,p.fan,p.prize].filter(Boolean).length} of 3 early signals.</p><div class="ts"><div class="${p.sale?'y':''}"><strong>Sales</strong><em>${p.sale?'Yes':'No data'}</em>${p.sale?`<a href="${p.url}">${p.sale} sold</a>`:'No figure confirmed'}</div><div class="${p.fan?'y':''}"><strong>Fan lists</strong><em>${p.fan?'Yes':'No'}</em>${p.fan||'None read'}</div><div class="${p.prize?'y':''}" style="grid-column:1/-1"><strong>Major prize</strong><em>${p.prize?'Yes':'None found'}</em>${p.prize||''}</div></div><h3>Authors</h3>${p.a.map(([n,r])=>`<p>${n} <span class="role ${r}">${R[r]}</span></p>`).join('')}`}
  $('dc').innerHTML=h;$('bk').style.visibility=hist.length>1?'':'hidden';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
@@ -823,6 +885,9 @@ $('nm').innerHTML=NM.map(m=>`<li><b>${m[0]}</b> (${m[1]}): ${m[2]}.</li>`).join(
 $('noinf').textContent=D.filter(a=>a.inf==null).length;
 $('sc').innerHTML=[...S,...Object.values(U)].map(([t,u])=>`<a href="${u}">${t}</a>`).join(', ')+'.';
 window.D=D;window.S1=S1;
+// a missing cover leaves the letter tile; if none can load (offline, or a host that blocks images) the list stays as it was
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG'){const f=e.target.closest('figure');(f||e.target).remove()}},true);
+for(const n of['Blacksad','Thorgal','Persepolis','Astérix']){const i=new Image;i.referrerPolicy='no-referrer';i.onload=()=>document.documentElement.classList.add('cov');i.src=cvs(S1.find(z=>z.t==n))}
 let b0=3;try{b0=+localStorage.getItem('bar')}catch{}
 setBar([3,5,10,20].includes(b0)?b0:3);
 view(location.hash.slice(1));

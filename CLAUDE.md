@@ -8,11 +8,11 @@ Monorepo of AI-made research on hobby topics. Each top-level folder except `asse
 - Freeze the sources at a date and state it, so the same rules give the same result.
 - Every figure needs a source link. Label estimates with who made them. Keep "checked and missed" separate from "not checked".
 - List what could not be verified on the page and in the research's README.
-- Do not copy covers, characters, logos or long passages from sources.
+- Do not copy covers, characters, logos or long passages from sources. Covers may be shown from a service whose terms allow it (Open Library), by its image address, with a link back. Never save the image files here.
 
 ## Rules for every page
 
-- One self-contained `index.html`: styles, scripts and fonts inline, no requests to other sites.
+- One self-contained `index.html`: styles, scripts and fonts inline, no requests to other sites. The one exception is cover images, and the page must still work when they do not load.
 - Works from 360px wide with no sideways scroll, in light and dark, by touch and keyboard. No text under 13px, touch targets 44px.
 - Never show meaning by colour alone.
 - Include a title, description, canonical URL, Open Graph tags, `preview.png` (1200×630) and a `<noscript>` version of the main content.

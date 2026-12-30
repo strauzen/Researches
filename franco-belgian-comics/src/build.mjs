@@ -2,7 +2,7 @@
 import {readFileSync as rd, writeFileSync} from 'node:fs';
 import assert from 'node:assert';
 const at = p => new URL(p, import.meta.url), data = rd(at('data.js'), 'utf8');
-const {U, raw, Zraw, N, S, B} = new Function(data + ';return{U,raw,Zraw,N,S,B}')();
+const {U, raw, Zraw, N, S, B, C} = new Function(data + ';return{U,raw,Zraw,N,S,B,C}')();
 
 // data checks: the page itself checks the scoring rules when it loads
 const short = raw.map(a => a[1]);
@@ -19,6 +19,14 @@ for (const z of Zraw) {
 for (const [t, p] of Object.entries(B)) {
   assert(Zraw.some(z => z[0] === t), `Bedetheque link for unknown series ${t}`);
   assert(/^\d+-BD-[\w-]+$/.test(p), `${t}: odd Bedetheque page name`);
+}
+const isbn = s => { // check digit, so a typo can't show another book's cover
+  const n = [...s].map(c => c === 'X' ? 10 : +c);
+  return n.length === 10 ? n.reduce((t, x, i) => t + x * (10 - i), 0) % 11 === 0 : n.length === 13 && n.reduce((t, x, i) => t + x * (i % 2 ? 3 : 1), 0) % 10 === 0;
+};
+for (const [t, k] of Object.entries(C)) {
+  assert(Zraw.some(z => z[0] === t), `cover for unknown series ${t}`);
+  assert(/^OL\d+M$/.test(k) || isbn(k), `${t}: bad edition id or ISBN ${k}`);
 }
 
 const font = (family, file, weight, range) => `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url(data:font/woff2;base64,${rd(at('../../assets/fonts/' + file)).toString('base64')}) format("woff2");unicode-range:${range}}`;
@@ -40,4 +48,4 @@ html = put(html, '/*FONTS*/', fonts);
 html = put(html, '<!--LIST-->', list);
 html = put(html, '/*DATA*/', data);
 writeFileSync(at('../index.html'), html);
-console.log(`${raw.length} authors, ${Zraw.length} series, ${N.length} provisional works, ${Object.keys(B).length} Bedetheque links, ${Math.round(html.length / 1024)} KB`);
+console.log(`${raw.length} authors, ${Zraw.length} series, ${N.length} provisional works, ${Object.keys(B).length} Bedetheque links, ${Object.keys(C).length} covers, ${Math.round(html.length / 1024)} KB`);
