@@ -41,6 +41,10 @@ The Compare tab puts everyone on one scale from 0 to 100. The weighting is the p
 
 The sales sources are linked in the page and listed in [`src/data.js`](src/data.js).
 
+## Bedetheque links
+
+81 of the 98 series link to their page on Bedetheque, which shows the covers. The page names are in `B` in `src/data.js`. Sixteen others link to Bedetheque's A to Z list until their page is found, and Caran d'Ache's strips have no link. *Donjon* links to *Donjon Zénith*, *Freddy Lombard* to the collected Chaland edition, and *Rahan* to the first Vaillant series. Covers are not reproduced here because they are copyrighted.
+
 ## Rebuild
 
 ```

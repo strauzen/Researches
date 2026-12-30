@@ -121,6 +121,7 @@ dialog::backdrop{background:rgb(10 18 26/.62)}
 .ts{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);gap:2px;background:var(--ink);margin-top:14px}
 .ts>div{background:var(--panel);padding:10px;font-size:15px;line-height:1.35}.ts .y{background:var(--ink);color:var(--panel);outline:1px solid var(--panel);outline-offset:-4px}
 .ts strong{display:block;font-size:16px}.ts em{font-style:normal;font-weight:800;font-size:13px;display:block;margin:2px 0 4px}
+.ext{display:inline-flex;align-items:center;text-decoration:none}.ext::after{content:"↗";margin-left:8px}
 .lk{display:grid;gap:6px}.lk button{min-height:46px;text-align:left;border:2px solid var(--ink);border-radius:4px;background:none;padding:6px 12px;line-height:1.3}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -533,6 +534,91 @@ const S=[
   ["Marsupilami, Wikiwand","https://www.wikiwand.com/en/Marsupilami"]
 ];
 
+// Bedetheque series pages: title -> page name, as in https://www.bedetheque.com/serie-<page name>.html
+const B={
+  "Blacksad":"500-BD-Blacksad",
+  "Astérix":"59-BD-Asterix",
+  "La Quête de l’oiseau du temps":"5-BD-Quete-de-l-oiseau-du-temps",
+  "Gaston":"31-BD-Gaston",
+  "XIII":"7-BD-XIII",
+  "Tintin":"8372-BD-Tintin",
+  "Thorgal":"12-BD-Thorgal",
+  "Lanfeust de Troy":"6-BD-Lanfeust-de-Troy",
+  "Blueberry":"1-BD-Blueberry",
+  "Largo Winch":"14-BD-Largo-Winch",
+  "Peter Pan":"4-BD-Peter-Pan-Loisel",
+  "Spirou et Fantasio":"9-BD-Spirou-et-Fantasio",
+  "Le Combat ordinaire":"5874-BD-Combat-ordinaire",
+  "Lucky Luke":"213-BD-Lucky-Luke",
+  "Blake et Mortimer":"1849-BD-Blake-et-Mortimer-Les-aventures-de-Historique",
+  "Le Grand Pouvoir du Chninkel":"26-BD-Grand-pouvoir-du-Chninkel",
+  "Idées noires":"45-BD-Idees-noires",
+  "Corto Maltese":"6375-BD-Corto-Maltese",
+  "Les Tuniques bleues":"178-BD-Tuniques-Bleues",
+  "L’Incal":"15-BD-Incal-Une-aventure-de-John-Difool",
+  "Les 7 Vies de l’Épervier":"1739-BD-7-Vies-de-l-Epervier",
+  "Sambre":"88-BD-Sambre",
+  "Valérian et Laureline":"174-BD-Valerian",
+  "Rubrique-à-brac":"1018-BD-Rubrique-a-Brac",
+  "Jeremiah":"10-BD-Jeremiah",
+  "Les Cités obscures":"414-BD-Cites-obscures",
+  "Gil Jourdan":"299-BD-Gil-Jourdan",
+  "Donjon":"2324-BD-Donjon-Zenith",
+  "Yoko Tsuno":"149-BD-Yoko-Tsuno",
+  "Johan et Pirlouit":"205-BD-Johan-et-Pirlouit",
+  "Les Schtroumpfs":"212-BD-Schtroumpfs",
+  "Persepolis":"1565-BD-Persepolis",
+  "Achille Talon":"33-BD-Achille-Talon",
+  "Lapinot":"128-BD-Lapinot-Les-formidables-aventures-de",
+  "Les Bidochon":"138-BD-Bidochon",
+  "Alix":"186-BD-Alix",
+  "Blast":"21937-BD-Blast",
+  "Comanche":"85-BD-Comanche",
+  "Adèle Blanc-Sec":"177-BD-Adele-Blanc-Sec-Les-Aventures-Extraordinaires-d",
+  "Isaac le Pirate":"517-BD-Isaac-le-Pirate",
+  "Titeuf":"82-BD-Titeuf",
+  "Yakari":"2127-BD-Yakari",
+  "Ric Hochet":"343-BD-Ric-Hochet",
+  "Rahan":"7776-BD-Rahan-1re-Serie-Vaillant",
+  "Jerry Spring":"898-BD-Jerry-Spring",
+  "Jim Boum":"7922-BD-Jim-Boum",
+  "Joe Bar Team":"179-BD-Joe-Bar-Team",
+  "Les Légendaires":"9843-BD-Legendaires",
+  "Léonard":"125-BD-Leonard",
+  "Lone Sloane":"660-BD-Lone-Sloane",
+  "Lou !":"9623-BD-Lou",
+  "Buck Danny":"101-BD-Buck-Danny",
+  "Cubitus":"1855-BD-Cubitus",
+  "Cédric":"1218-BD-Cedric",
+  "L’Agent 212":"686-BD-Agent-212",
+  "Boule et Bill":"218-BD-Boule-et-Bill",
+  "Kid Paddle":"910-BD-Kid-Paddle",
+  "Les Profs":"3248-BD-Profs",
+  "L’Élève Ducobu":"2577-BD-Eleve-Ducobu",
+  "Les Sisters":"19121-BD-Sisters",
+  "Michel Vaillant":"188-BD-Michel-Vaillant",
+  "Philémon":"1394-BD-Philemon",
+  "Iznogoud":"146-BD-Iznogoud",
+  "Les Vieux Fourneaux":"42200-BD-Vieux-fourneaux",
+  "L’Arabe du futur":"43032-BD-Arabe-du-futur",
+  "Quai d’Orsay":"24260-BD-Quai-d-Orsay",
+  "Le Monde sans fin":"76801-BD-Monde-sans-fin",
+  "Elfes / Le Monde d’Aquilon":"37239-BD-Elfes",
+  "Mortelle Adèle":"37716-BD-Mortelle-Adele",
+  "Le Petit Spirou":"192-BD-Petit-Spirou",
+  "Les Petits Hommes":"196-BD-Petits-hommes",
+  "Les Femmes en blanc":"693-BD-Femmes-en-Blanc",
+  "Marsupilami":"163-BD-Marsupilami",
+  "Le Chat":"568-BD-Chat-Geluck",
+  "Chlorophylle":"5852-BD-Chlorophylle",
+  "C’était la guerre des tranchées":"282-BD-C-etait-la-guerre-des-tranchees",
+  "Monsieur Jean":"130-BD-Monsieur-Jean",
+  "Silence":"5569-BD-Silence-Comes",
+  "Tom-Tom et Nana":"4333-BD-Tom-Tom-et-Nana",
+  "Freddy Lombard":"21-BD-Chaland-Integrale",
+  "Zig et Puce":"1086-BD-Zig-et-Puce-Hachette"
+};
+
 const $=i=>document.getElementById(i),R={WA:'Writer-artist',W:'Writer',A:'Artist'},T=['Honours','Sales','Influence','Popularity'];
 const LL={A:'Angoulême Grand Prix',M:'Grand Prix Saint-Michel',F:'Angoulême best album',E:'Eisner Hall of Fame',W:'Brussels mural',K:'1001 Comics'};
 const D=raw.map(([n,s,r,c,y,k,on,li,m=0,src=0,inf=null,pop=0,h=[],ct,u])=>{
@@ -689,6 +775,8 @@ function draw(){
 
 // detail sheet
 let hist=[];
+// Bedetheque shows the covers; without a known page, link its A-Z list for the title's first letter
+const bdt=z=>{const L=norm(z.t).replace(/^(les?|la|l|de) /,'')[0].toUpperCase();return B[z.t]?`<p><a class="btn ext" href="https://www.bedetheque.com/serie-${B[z.t]}.html" target="_blank" rel="noopener">Covers and albums on Bedetheque</a></p>`:z.t=='Silent humour strips'?'':`<p><a class="btn ext" href="https://www.bedetheque.com/bandes_dessinees_${L}.html" target="_blank" rel="noopener">Bedetheque’s A to Z list: ${L}</a></p>`};
 const status=[a=>[a.li?`On ${a.li.length} of 6 lists: ${[...a.li].map(c=>LL[c]).join(', ')}`:'On none of the 6 lists','Below the bar'],
  a=>a.m?[`About ${million(a.m)} copies. <a href="${U[a.src][1]}">${U[a.src][0]}</a>`,'Below the bar']:a.u&&a.u[0]?[`${a.u[0]}. <a href="${a.u[1]}">Where it appears</a>`,'Unverified']:['No sales figure found',a.u?'Unverified':'No data'],
  a=>a.inf==null?['No Comiclopedia page could be read','Not checked']:[a.inf?`Named by ${a.inf} later ${a.inf==1?'author':'authors'}`:'Comiclopedia names nobody','Below the bar'],
@@ -703,7 +791,7 @@ function sheet(k,i){let h;
   <h3>Their timeline</h3><div>${axis.replace('class="ax"','class="ax" style="position:static;padding:0"')}${strip(a)}</div><p style="font-size:14px">At work about ${a.on[0]} to ${a.on[1]==2026?'today':a.on[1]}.${a.ct?` Series carried on by others${a.ct[1]==2026?' to today':` until ${a.ct[1]}`}.`:''}${a.h.length?` Honours: ${a.h.slice().sort().join(', ')}.`:''}</p>
   ${co.length?`<h3>Shares a series with</h3><div class="lk">${co.map(al).join('')}</div>`:''}`}
  if(k=='z'){const z=S1[i];h=`<h2 id="dt">${z.t}</h2><p>${z.w}, since ${z.y}</p>${z.m?`<p><span class="num" style="font-size:28px">${million(z.m)}</span> copies sold. <a href="${U[z.src][1]}">${U[z.src][0]}</a></p>`:'<p>No sales figure found.</p>'}
-  <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.u?'':scoreLine(z)}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
+  <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.u?'':scoreLine(z)}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}${bdt(z)}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
  if(k=='p'){const p=P[i];h=`<h2 id="dt">${p.t}</h2><p>${p.w}, ${p.y}</p><p><b>Provisional:</b> has ${[p.sale,p.fan,p.prize].filter(Boolean).length} of 3 early signals.</p><div class="ts"><div class="${p.sale?'y':''}"><strong>Sales</strong><em>${p.sale?'Yes':'No data'}</em>${p.sale?`<a href="${p.url}">${p.sale} sold</a>`:'No figure confirmed'}</div><div class="${p.fan?'y':''}"><strong>Fan lists</strong><em>${p.fan?'Yes':'No'}</em>${p.fan||'None read'}</div><div class="${p.prize?'y':''}" style="grid-column:1/-1"><strong>Major prize</strong><em>${p.prize?'Yes':'None found'}</em>${p.prize||''}</div></div><h3>Authors</h3>${p.a.map(([n,r])=>`<p>${n} <span class="role ${r}">${R[r]}</span></p>`).join('')}`}
  $('dc').innerHTML=h;$('bk').style.visibility=hist.length>1?'':'hidden';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const go=(k,i)=>{hist.push([k,i]);sheet(k,i)};

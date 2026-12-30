@@ -119,6 +119,7 @@ dialog::backdrop{background:rgb(10 18 26/.62)}
 .ts{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);gap:2px;background:var(--ink);margin-top:14px}
 .ts>div{background:var(--panel);padding:10px;font-size:15px;line-height:1.35}.ts .y{background:var(--ink);color:var(--panel);outline:1px solid var(--panel);outline-offset:-4px}
 .ts strong{display:block;font-size:16px}.ts em{font-style:normal;font-weight:800;font-size:13px;display:block;margin:2px 0 4px}
+.ext{display:inline-flex;align-items:center;text-decoration:none}.ext::after{content:"↗";margin-left:8px}
 .lk{display:grid;gap:6px}.lk button{min-height:46px;text-align:left;border:2px solid var(--ink);border-radius:4px;background:none;padding:6px 12px;line-height:1.3}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -348,6 +349,8 @@ function draw(){
 
 // detail sheet
 let hist=[];
+// Bedetheque shows the covers; without a known page, link its A-Z list for the title's first letter
+const bdt=z=>{const L=norm(z.t).replace(/^(les?|la|l|de) /,'')[0].toUpperCase();return B[z.t]?`<p><a class="btn ext" href="https://www.bedetheque.com/serie-${B[z.t]}.html" target="_blank" rel="noopener">Covers and albums on Bedetheque</a></p>`:z.t=='Silent humour strips'?'':`<p><a class="btn ext" href="https://www.bedetheque.com/bandes_dessinees_${L}.html" target="_blank" rel="noopener">Bedetheque’s A to Z list: ${L}</a></p>`};
 const status=[a=>[a.li?`On ${a.li.length} of 6 lists: ${[...a.li].map(c=>LL[c]).join(', ')}`:'On none of the 6 lists','Below the bar'],
  a=>a.m?[`About ${million(a.m)} copies. <a href="${U[a.src][1]}">${U[a.src][0]}</a>`,'Below the bar']:a.u&&a.u[0]?[`${a.u[0]}. <a href="${a.u[1]}">Where it appears</a>`,'Unverified']:['No sales figure found',a.u?'Unverified':'No data'],
  a=>a.inf==null?['No Comiclopedia page could be read','Not checked']:[a.inf?`Named by ${a.inf} later ${a.inf==1?'author':'authors'}`:'Comiclopedia names nobody','Below the bar'],
@@ -362,7 +365,7 @@ function sheet(k,i){let h;
   <h3>Their timeline</h3><div>${axis.replace('class="ax"','class="ax" style="position:static;padding:0"')}${strip(a)}</div><p style="font-size:14px">At work about ${a.on[0]} to ${a.on[1]==2026?'today':a.on[1]}.${a.ct?` Series carried on by others${a.ct[1]==2026?' to today':` until ${a.ct[1]}`}.`:''}${a.h.length?` Honours: ${a.h.slice().sort().join(', ')}.`:''}</p>
   ${co.length?`<h3>Shares a series with</h3><div class="lk">${co.map(al).join('')}</div>`:''}`}
  if(k=='z'){const z=S1[i];h=`<h2 id="dt">${z.t}</h2><p>${z.w}, since ${z.y}</p>${z.m?`<p><span class="num" style="font-size:28px">${million(z.m)}</span> copies sold. <a href="${U[z.src][1]}">${U[z.src][0]}</a></p>`:'<p>No sales figure found.</p>'}
-  <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.u?'':scoreLine(z)}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
+  <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.u?'':scoreLine(z)}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}${bdt(z)}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
  if(k=='p'){const p=P[i];h=`<h2 id="dt">${p.t}</h2><p>${p.w}, ${p.y}</p><p><b>Provisional:</b> has ${[p.sale,p.fan,p.prize].filter(Boolean).length} of 3 early signals.</p><div class="ts"><div class="${p.sale?'y':''}"><strong>Sales</strong><em>${p.sale?'Yes':'No data'}</em>${p.sale?`<a href="${p.url}">${p.sale} sold</a>`:'No figure confirmed'}</div><div class="${p.fan?'y':''}"><strong>Fan lists</strong><em>${p.fan?'Yes':'No'}</em>${p.fan||'None read'}</div><div class="${p.prize?'y':''}" style="grid-column:1/-1"><strong>Major prize</strong><em>${p.prize?'Yes':'None found'}</em>${p.prize||''}</div></div><h3>Authors</h3>${p.a.map(([n,r])=>`<p>${n} <span class="role ${r}">${R[r]}</span></p>`).join('')}`}
  $('dc').innerHTML=h;$('bk').style.visibility=hist.length>1?'':'hidden';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const go=(k,i)=>{hist.push([k,i]);sheet(k,i)};
