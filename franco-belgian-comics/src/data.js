@@ -425,6 +425,7 @@ const B={
 
 // Covers shown from Open Library, never stored here: title -> Open Library edition id, or an album ISBN
 const C={
+  "Peter Pan":"OL27176375M",
   "XIII":"OL8986259M",
   "Alix":"OL8863855M",
   "L’Arabe du futur":"OL35717455M",
