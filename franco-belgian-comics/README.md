@@ -43,7 +43,7 @@ The sales sources are linked in the page and listed in [`src/data.js`](src/data.
 
 ## Bedetheque links
 
-Covers: 49 of the 98 series have an Open Library edition or an album ISBN in `C` in `src/data.js`. The images load from Open Library's [covers service](https://openlibrary.org/dev/docs/api/covers), which offers them for display on public pages, and are not stored here. The artwork belongs to its publishers and artists. The cover can be any album in the series, sometimes a translation. Whether each address returns an image was not checked: a missing one shows the series' first letter. Loading the page sends the visitor's IP address to Open Library.
+Covers: 38 of the 98 series have an Open Library edition or an album ISBN in `C` in `src/data.js`. The images load from Open Library's [covers service](https://openlibrary.org/dev/docs/api/covers), which offers them for display on public pages, and are not stored here. The artwork belongs to its publishers and artists. The cover can be any album in the series, sometimes a translation. Every address returned an image on 30 December 2026. The other 60 series show their first letter: no Open Library cover has been found for them yet, and most have not been searched one by one. Loading the page sends the visitor's IP address to Open Library.
 
 81 of the 98 series link to their page on Bedetheque, which shows the covers. The page names are in `B` in `src/data.js`. Sixteen others link to Bedetheque's A to Z list until their page is found, and Caran d'Ache's strips have no link. *Donjon* links to *Donjon Zénith*, *Freddy Lombard* to the collected Chaland edition, and *Rahan* to the first Vaillant series. Covers are not reproduced here because they are copyrighted.
 
