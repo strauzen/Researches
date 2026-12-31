@@ -425,6 +425,7 @@ const B={
 
 // Covers shown from Open Library, never stored here: title -> Open Library edition id, or an album ISBN
 const C={
+  "Giuseppe Bergman":"OL32116264M",
   "Donjon":"OL9064691M",
   "Comanche":"8467465107",
   "Johan et Pirlouit":"OL9435302M",
