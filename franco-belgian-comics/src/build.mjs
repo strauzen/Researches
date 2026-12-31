@@ -25,7 +25,7 @@ const isbn = s => { // check digit, so a typo can't show another book's cover
   return n.length === 10 ? n.reduce((t, x, i) => t + x * (10 - i), 0) % 11 === 0 : n.length === 13 && n.reduce((t, x, i) => t + x * (i % 2 ? 3 : 1), 0) % 10 === 0;
 };
 for (const [t, k] of Object.entries(C)) {
-  assert(Zraw.some(z => z[0] === t), `cover for unknown series ${t}`);
+  assert([...Zraw, ...N].some(z => z[0] === t), `cover for unknown series ${t}`);
   assert(/^OL\d+M$/.test(k) || isbn(k), `${t}: bad edition id or ISBN ${k}`);
 }
 

@@ -627,6 +627,44 @@ const B={
 
 // Covers shown from Open Library, never stored here: title -> Open Library edition id, or an album ISBN
 const C={
+  "Donjon":"OL9064691M",
+  "Comanche":"8467465107",
+  "Johan et Pirlouit":"OL9435302M",
+  "Mon livre d’heures":"OL12650427M",
+  "Histoire de la Sainte Russie":"OL5222267M",
+  "Jonathan":"OL8940871M",
+  "Freddy Lombard":"OL32288144M",
+  "Peau d’Homme":"9782344010648",
+  "La Quête de l’oiseau du temps":"OL11440124M",
+  "Achille Talon":"OL12451213M",
+  "Adèle Blanc-Sec":"OL21780237M",
+  "Mortelle Adèle":"OL38218601M",
+  "Joe Bar Team":"OL12605442M",
+  "Rubrique-à-brac":"OL32774692M",
+  "Rahan":"OL12641641M",
+  "Gédéon":"OL9879874M",
+  "Lone Sloane":"OL22383476M",
+  "Les Légendaires":"OL32229352M",
+  "Sambre":"OL22646516M",
+  "Tom-Tom et Nana":"OL12464282M",
+  "Léonard":"OL8940885M",
+  "Marsupilami":"OL9010613M",
+  "Jeremiah":"OL12606904M",
+  "L’Élève Ducobu":"OL12608630M",
+  "Elfes / Le Monde d’Aquilon":"OL62613640M",
+  "Zig et Puce":"OL12530232M",
+  "Idées noires":"OL8983623M",
+  "Lapinot":"OL8864296M",
+  "Monsieur Vieux Bois":"OL773357M",
+  "Jommeke":"OL35655674M",
+  "De Kiekeboes":"OL32885903M",
+  "Nero":"OL35344418M",
+  "La Bête est morte !":"OL8840303M",
+  "Jerry Spring":"OL35684414M",
+  "Gil Jourdan":"OL12606757M",
+  "Les 7 Vies de l’Épervier":"OL15240415M",
+  "Le Chemin de l’Amérique":"OL12449459M",
+  "Monsieur Jean":"OL8934172M",
   "Peter Pan":"OL27176375M",
   "XIII":"OL8986259M",
   "Alix":"OL8863855M",
@@ -741,12 +779,14 @@ rules(A)}
 const mk=(n,of,t)=>`<span class="mk"><span class="sq" aria-hidden="true">${t.map(y=>`<i class="${y?'y':''}"></i>`).join('')}</span>${n} of ${of}</span>`;
 const desc=a=>{const z=sof(a).find(z=>norm(a.k).startsWith(norm(z.t)))||sof(a)[0];return z?z.w:''};
 const aRow=a=>`<button class="rw q${a.q}" data-a="${D.indexOf(a)}"><span><span class="nm">${a.n}</span><br><span class="l2">${a.k}</span><span class="l3"><span class="role ${a.r}">${R[a.r]}</span></span></span>${a.u?`<span class="mk">${a.u[0]?a.u[2]||'Claim only':'No figure'}</span>`:mk(a.q,4,a.t)}</button>`;
-const pRow=p=>`<button class="rw q1" data-p="${P.indexOf(p)}"><span><span class="nm">${p.t}</span><br><span class="l2">${p.w}, ${p.y}</span>${p.a.map(([n,r])=>`<span class="l3">${n} <span class="role ${r}">${R[r]}</span></span>`).join('')}</span><span class="mk">Provisional</span></button>`;
+const pRow=p=>`<button class="rw q1 ${st.v=='series'?'zr':''}" data-p="${P.indexOf(p)}">${st.v=='series'?tile(p):''}<span><span class="nm">${p.t}</span><br><span class="l2">${p.w}, ${p.y}</span>${p.a.map(([n,r])=>`<span class="l3">${n} <span class="role ${r}">${R[r]}</span></span>`).join('')}</span><span class="mk">Provisional</span></button>`;
 const fig=z=>z.u?`<span class="mk">${z.au.find(a=>a.u).u[0]?z.au.find(a=>a.u).u[2]||'Claim only':'No figure'}</span>`:z.m?`<span class="fig"><span class="num ${z.m>=100?'m3':z.m>=10?'m2':''}">${z.m>=1?z.m+'M':z.m*1000+'k'}</span>sold</span>`:'<span></span>';
 // covers stay on Open Library's server, which offers them for display on public pages
 const cvs=z=>{const k=C[z.t];return k&&`https://covers.openlibrary.org/b/${k[0]=='O'?'olid':'isbn'}/${k}-M.jpg?default=false`};
 const cvi=(z,alt='')=>`<img src="${cvs(z)}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer">`;
-const zRow=z=>`<button class="rw zr" data-z="${S1.indexOf(z)}"><span class="cv" style="${tn(dec(z.y))}" aria-hidden="true">${norm(z.t).replace(/^(les?|la|l|de) /,'')[0].toUpperCase()}${cvs(z)?cvi(z):''}</span><span><span class="nm">${z.t}</span><br><span class="l2">${z.w}, ${z.y}</span><br><span style="font-size:15px;font-weight:700">${z.au.map(x=>x.s).join(', ')}</span></span>${fig(z)}</button>`;
+const tile=z=>`<span class="cv" style="${tn(dec(z.y))}" aria-hidden="true">${norm(z.t).replace(/^(les?|la|l|de) /,'')[0].toUpperCase()}${cvs(z)?cvi(z):''}</span>`;
+const big=z=>cvs(z)?`<figure class="bigc">${cvi(z,'Cover of one '+z.t+' album')}<figcaption>Cover from <a href="https://openlibrary.org/${C[z.t][0]=='O'?'books':'isbn'}/${C[z.t]}" target="_blank" rel="noopener">Open Library</a></figcaption></figure>`:'';
+const zRow=z=>`<button class="rw zr" data-z="${S1.indexOf(z)}">${tile(z)}<span><span class="nm">${z.t}</span><br><span class="l2">${z.w}, ${z.y}</span><br><span style="font-size:15px;font-weight:700">${z.au.map(x=>x.s).join(', ')}</span></span>${fig(z)}</button>`;
 const grp=(d,n,html,cls='',two='two')=>`<section class="grp ${cls}" style="${tn(d)}"><div class="gh"><h2 class="num">${dn(d)}</h2><span>${n}</span></div><div class="panel ${two}">${html}</div></section>`;
 const X=y=>(y<1900?(y-1800)/100:1+(Math.min(y,2030)-1900)/10)/14*100;
 const strip=a=>{const seg=(x,y,c)=>`<i class="${c}" style="left:${X(x)}%;width:${Math.max(1,X(y)-X(x))}%"></i>`;const cs=a.ct&&Math.max(a.ct[0],a.on[1]);
@@ -770,14 +810,15 @@ const PT=se=>T.filter((_,i)=>!(se&&i==2)),pts=(o,se)=>o.pt.map((p,i)=>({p,g:o.ga
 const row=(o,se)=>`<button class="rk" ${ref(o)} aria-label="${nmOf(o)}, score ${miss(o)?'at least ':''}${o.sc} of 100: ${pts(o,se).map((x,i)=>`${PT(se)[i].toLowerCase()} ${x.g?'no data':Math.round(x.p)}`).join(', ')}"><span class="t"><span><b>${nmOf(o)}</b> ${se?'':`<span class="role ${o.r}">${R[o.r]}</span> `}<small>${o.y}</small></span><span class="num">${sco(o)}</span></span><span class="slots">${pts(o,se).map(x=>x.g?'<i class="no"></i>':`<i style="--v:${x.p/x.mx*100}%"></i>`).join('')}</span></button>`;
 function compare(L,se){if(!L.length)return'';const l=L.filter(o=>o.sc).sort(byS),none=L.filter(o=>!o.sc);let n=0;
  const g=TR.map((t,i)=>[t,l.filter(o=>tier(o)==i)]).filter(x=>x[1].length).filter(x=>{const ok=st.more||n<10;if(ok)n+=x[1].length;return ok});
- return`<div class="panel" style="--k:${se?3:4}"><div class="sh slots" aria-hidden="true">${PT(se).map(t=>`<span>${t}</span>`).join('')}</div>${g.map(([t,r])=>`<div class="tier"><h3>${t[1]}</h3><span>Score ${t[2]}, ${r.length} ${se?'series':r.length==1?'author':'authors'}</span></div>${r.map(o=>row(o,se)).join('')}`).join('')}</div>
- ${l.length>n?`<p><button class="btn" data-more>Show all ${l.length}</button></p>`:''}${none.length&&(st.more||l.length<=n)?`<p><b>Not enough data for a score:</b> ${none.map(nmOf).join(', ')}.</p>`:''}
- <ul class="pk" style="margin-top:10px"><li><i class="no" style="display:inline-block;width:34px;height:12px;margin-right:6px;vertical-align:-1px"></i>No figure found or not checked, so the score is a minimum, shown as 52+</li></ul>
- <h2 style="margin:28px 0 8px">${se?'Every series':'Everyone'} on one chart</h2>
+ return`<h2 style="margin:4px 0 8px">${se?'Every series':'Everyone'} on one chart</h2>
  <div class="panel plot"><div id="pl"></div><div class="cap" id="cap"></div></div>
  ${se?'':`<ul class="pk">${[['WA','<circle class="dWA" cx="7" cy="7" r="5.5"/>'],['W','<path class="dW" d="M7 1l6 12H1z"/>'],['A','<path class="dA" d="M2 2h10v10H2z"/>']].map(([k,x])=>`<li><svg width="14" height="14" aria-hidden="true" style="vertical-align:-2px">${x}</svg> ${R[k]}</li>`).join('')}</ul>`}
+ <h2 style="margin:28px 0 8px">The ranking</h2>
+ <div class="panel" style="--k:${se?3:4}"><div class="sh slots" aria-hidden="true">${PT(se).map(t=>`<span>${t}</span>`).join('')}</div>${g.map(([t,r])=>`<div class="tier"><h3>${t[1]}</h3><span>Score ${t[2]}, ${r.length} ${se?'series':r.length==1?'author':'authors'}</span></div>${r.map(o=>row(o,se)).join('')}`).join('')}</div>
+ ${l.length>n?`<p><button class="btn" data-more>Show all ${l.length}</button></p>`:''}${none.length&&(st.more||l.length<=n)?`<p><b>Not enough data for a score:</b> ${none.map(nmOf).join(', ')}.</p>`:''}
+ <ul class="pk" style="margin-top:10px"><li><i class="no" style="display:inline-block;width:34px;height:12px;margin-right:6px;vertical-align:-1px"></i>No figure found or not checked, so the score is a minimum, shown as 52+</li></ul>
  <details><summary>How the score works</summary><p>${HOW[st.cmp]}</p><p>The weighting is this page’s own choice and doesn’t decide who is on the list. A few points either way mean little, which is why there are tiers instead of exact ranks. The same seven authors stayed in the top ten under all six other ways of scoring we tried, but places further down moved a lot. Don’t compare an author’s score with a series’ score, because they are built differently.</p></details>`}
-function plot(L,se){const w=$('pl').clientWidth,wide=w>700,l=30,rr=12,t=12,b=34,l0=L.filter(o=>o.sc).sort(byS),n=st.t+1-st.f,mxs=l0.length?l0[0].sc:0;
+function plot(L,se){const w=$('pl').clientWidth,wide=w>700,l=30,rr=12,t=34,b=56,l0=L.filter(o=>o.sc).sort(byS),n=st.t+1-st.f,mxs=l0.length?l0[0].sc:0;
  const top=[38,54,68,92].find(x=>x>mxs+6)||100,hh=Math.max(210,t+b+top*(wide?4.6:3.9));
  const f=y=>((y<1900?(y-1800)/100:1+(y-1900)/10)-st.f)/n,px=y=>l+Math.max(0,Math.min(1,f(y)))*(w-l-rr),py=v=>t+(1-v/top)*(hh-t-b);
  const big=i=>i<10,rad=i=>big(i)?6:wide?4.5:3.5,pos=l0.map(o=>[px(o.y+.5),py(o.sc)]),boxes=[],hit=(A,B)=>A[0]<B[2]&&A[2]>B[0]&&A[1]<B[3]&&A[3]>B[1];
@@ -785,17 +826,17 @@ function plot(L,se){const w=$('pl').clientWidth,wide=w>700,l=30,rr=12,t=12,b=34,
  let lab='';l0.slice(0,wide?50:10).forEach((o,i)=>{const s=se?nmOf(o):o.s,W=s.length*7.4+4,[x,y]=pos[i],c=[];
   for(const dy of[0,-14,14,-24,24,-36,36])c.push([x+10,y-8+dy,dy],[x-10-W,y-8+dy,dy]);c.splice(2,0,[x-W/2,y-26,0],[x-W/2,y+9,0]);
   for(const dy of[-48,48,-62,62,76,90])for(const dx of[10,-10-W,-W/2])c.push([Math.max(l,Math.min(w-W,x+dx)),y-8+dy,dy]);
-  for(const lax of big(i)?[0,1]:[0])for(const[bx,by,dy]of c){if(dy&&!big(i))continue;const B=[bx,by,bx+W,by+16];if(B[0]<l-4||B[2]>w||B[1]<0||B[3]>hh-b)continue;
+  for(const lax of big(i)?[0,1]:[0])for(const[bx,by,dy]of c){if(dy&&!big(i))continue;const B=[bx,by,bx+W,by+16];if(B[0]<l-4||B[2]>w||B[1]<t-10||B[3]>hh-b)continue;
    if(boxes.some(z=>hit(B,z))||pos.some(([p,q],k)=>k!=i&&!(lax&&!big(k))&&hit(B,[p-rad(k)-1,q-rad(k)-1,p+rad(k)+1,q+rad(k)+1])))continue;
    boxes.push(B);if(dy)lab+=`<path d="M${x} ${y}L${Math.max(bx,Math.min(x,bx+W))} ${Math.abs(dy)<20?by+8:dy>0?by+1:by+15}" stroke="var(--dim)"/>`;lab+=`<text class="nmx" x="${bx+2}" y="${by+12}">${s}</text>`;return}});
  const dot=(o,x,y,k,c='')=>se?`<circle class="d dZ ${c}" cx="${x}" cy="${y}" r="${k}"/>`:o.r=='WA'?`<circle class="d dWA ${c}" cx="${x}" cy="${y}" r="${k}"/>`:o.r=='W'?`<path class="d dW ${c}" d="M${x} ${y-k-1}l${k+1} ${2*k+1}h${-2*k-2}z"/>`:`<path class="d dA ${c}" d="M${x-k} ${y-k}h${2*k}v${2*k}h${-2*k}z"/>`;
- const cw=(w-l-rr)/n,step=Math.ceil(46/cw),tk=[];for(let i=st.f;i<=st.t;i++){const x=l+(i-st.f)*cw;tk.push(`<rect x="${x}" y="${hh-b}" width="${cw}" height="6" style="${i==1?'fill:var(--rule)':tn(i?1890+i*10:1890)+';fill:var(--t)'}"/>`);if((st.t-i)%step==0)tk.push(`<text class="ax2" text-anchor="middle" x="${Math.min(x+cw/2,w-22)}" y="${hh-10}">${sn(i)}</text>`)}
+ const cw=(w-l-rr)/n,step=Math.ceil(46/cw),tk=[];for(let i=st.f;i<=st.t;i++){const x=l+(i-st.f)*cw;tk.push(`<rect x="${x}" y="${hh-b}" width="${cw}" height="6" style="${i==1?'fill:var(--rule)':tn(i?1890+i*10:1890)+';fill:var(--t)'}"/>`);if((st.t-i)%step==0)tk.push(`<text class="ax2" text-anchor="middle" x="${Math.min(x+cw/2,w-22)}" y="${hh-b+24}">${sn(i)}</text>`)}
  const cut=[0,30,46,60].filter(v=>v<top),grid=cut.map((v,i)=>`${i%2?`<rect x="${l}" y="${py(cut[i+1]||top)}" width="${w-l-rr}" height="${py(v)-py(cut[i+1]||top)}" fill="var(--bg)" opacity=".45"/>`:''}<path d="M${l} ${py(v)}H${w-rr}" stroke="var(${v?'--rule':'--ink'})" stroke-width="${v?1:2}"/><text class="ax2" text-anchor="end" x="${l-6}" y="${py(v)+4}">${v}</text>`).join('');
  const say=(o,i)=>{let ex='';if(o){const[x,y]=pos[i],col=`var(--${se?'ink':o.r.toLowerCase()})`,seg=(p,q,z)=>`<rect x="${px(p)}" y="${y-5}" width="${Math.max(2,px(q)-px(p))}" height="10" fill="${z}" stroke="var(--ink)" stroke-width="1.5"/>`,cs=o.ct&&Math.max(o.ct[0],o.on[1]);
    ex=(se?'':`<pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h6v6H0z" fill="var(--panel)"/><path d="M0 0h3v6H0z" fill="${o.r=='W'?'var(--ink)':col}"/></pattern>${o.ct&&o.ct[1]>cs?seg(cs,o.ct[1],'url(#hx)'):''}${seg(...o.on,col)}${o.h.filter(z=>f(z)>=0&&f(z)<=1).map(z=>`<circle cx="${px(z+.5)}" cy="${y}" r="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}`)+dot(o,x,y,8,'big');
-   const W=nmOf(o).length*8.6/2;ex+=`<text class="nmx" x="${Math.min(Math.max(x,l+W),w-W-4)}" y="${y>34?y-15:y+26}" text-anchor="middle" style="font-size:15px">${nmOf(o)}</text>`}
+   const W=nmOf(o).length*8.6/2;ex+=`<text class="nmx" x="${Math.min(Math.max(x,l+W),w-W-4)}" y="${y>t+22?y-15:y+26}" text-anchor="middle" style="font-size:15px">${nmOf(o)}</text>`}
   $('pick').innerHTML=ex;$('lab').style.display=o?'none':'';$('cap').innerHTML=o?`<span><b>${nmOf(o)}</b>: ${miss(o)?'at least ':''}${o.sc} of 100<br><small style="font-size:14px">${place(o)[0].toUpperCase()+place(o).slice(1)}.${se?'':' The bar shows their working years.'}</small></span><button class="btn" ${ref(o)}>Details</button>`:`<span style="font-size:15px">Higher means more relevant. ${se?'Each dot is a series, placed at its first year.':'Each mark is an author, placed where their landmark series began.'} The highest are named. Tap any mark for its name, and again for the next one close by.</span>`};
- $('pl').innerHTML=`<svg viewBox="0 0 ${w} ${hh}" height="${hh}" role="img" aria-label="Chart of ${l0.length} ${se?'series':'authors'} by year and relevance score. The list above has the same information.">${grid}${tk.join('')}${l0.map((o,i)=>dot(o,...pos[i],rad(i),big(i)?'big':'')).reverse().join('')}<g id="lab">${lab}</g><g id="pick"></g></svg>`;
+ $('pl').innerHTML=`<svg viewBox="0 0 ${w} ${hh}" height="${hh}" role="img" aria-label="Chart of ${l0.length} ${se?'series':'authors'} by year and relevance score. The ranking below has the same information.">${grid}${tk.join('')}<text x="4" y="16">↑ Relevance score, 0 to 100</text><text text-anchor="end" x="${w-rr}" y="${hh-8}">${se?'Decade the series began':'Decade their landmark series began'} →</text>${l0.map((o,i)=>dot(o,...pos[i],rad(i),big(i)?'big':'')).reverse().join('')}<g id="lab">${lab}</g><g id="pick"></g></svg>`;
  const near=(e,cyc)=>{const q=$('pl').getBoundingClientRect(),x=e.clientX-q.left,y=e.clientY-q.top,c=pos.map(([a,z],i)=>[(a-x)**2+(z-y)**2,i]).filter(z=>z[0]<576).sort((a,b)=>a[0]-b[0]).map(z=>z[1]),at=c.indexOf(l0.indexOf(st.pick));return c.length?c[cyc&&at>=0?(at+1)%c.length:0]:-1};
  const k0=l0.indexOf(st.pick);say(l0[k0],k0);
  $('pl').onclick=e=>{const k=near(e,1);st.pick=l0[k]||null;say(l0[k],k)};$('pl').onpointermove=e=>{if(e.pointerType!='mouse')return;const k=near(e);if(k>=0&&l0[k]!=st.pick){st.pick=l0[k];say(l0[k],k)}}}
@@ -856,9 +897,9 @@ function sheet(k,i){let h;
   <h3>${a.u?'Key series':'Series that got them here'}</h3><div class="lk">${z.map(link).join('')}</div>
   <h3>Their timeline</h3><div>${axis.replace('class="ax"','class="ax" style="position:static;padding:0"')}${strip(a)}</div><p style="font-size:14px">At work about ${a.on[0]} to ${a.on[1]==2026?'today':a.on[1]}.${a.ct?` Series carried on by others${a.ct[1]==2026?' to today':` until ${a.ct[1]}`}.`:''}${a.h.length?` Honours: ${a.h.slice().sort().join(', ')}.`:''}</p>
   ${co.length?`<h3>Shares a series with</h3><div class="lk">${co.map(al).join('')}</div>`:''}`}
- if(k=='z'){const z=S1[i];h=`<h2 id="dt">${z.t}</h2>${cvs(z)?`<figure class="bigc">${cvi(z,'Cover of one '+z.t+' album')}<figcaption>Cover from <a href="https://openlibrary.org/${C[z.t][0]=='O'?'books':'isbn'}/${C[z.t]}" target="_blank" rel="noopener">Open Library</a></figcaption></figure>`:''}<p>${z.w}, since ${z.y}</p>${z.m?`<p><span class="num" style="font-size:28px">${million(z.m)}</span> copies sold. <a href="${U[z.src][1]}">${U[z.src][0]}</a></p>`:'<p>No sales figure found.</p>'}
+ if(k=='z'){const z=S1[i];h=`<h2 id="dt">${z.t}</h2>${big(z)}<p>${z.w}, since ${z.y}</p>${z.m?`<p><span class="num" style="font-size:28px">${million(z.m)}</span> copies sold. <a href="${U[z.src][1]}">${U[z.src][0]}</a></p>`:'<p>No sales figure found.</p>'}
   <p>${z.p?`On ${z.p} of 5 fan top 100s.`:'On none of the fan lists read.'}${z.h?` ${[...z.h].map(c=>LL[c]).join(', ')}.`:''}</p>${z.u&&z.au.find(a=>a.u).u[0]?`<p><b>Sales unverified:</b> ${z.au.find(a=>a.u).u[0]}.</p>`:''}${z.u?'':scoreLine(z)}${z.only?'<p><b>In on sales alone:</b> its authors pass no other test.</p>':''}${bdt(z)}<h3>Authors</h3><div class="lk">${z.au.map(al).join('')}</div>`}
- if(k=='p'){const p=P[i];h=`<h2 id="dt">${p.t}</h2><p>${p.w}, ${p.y}</p><p><b>Provisional:</b> has ${[p.sale,p.fan,p.prize].filter(Boolean).length} of 3 early signals.</p><div class="ts"><div class="${p.sale?'y':''}"><strong>Sales</strong><em>${p.sale?'Yes':'No data'}</em>${p.sale?`<a href="${p.url}">${p.sale} sold</a>`:'No figure confirmed'}</div><div class="${p.fan?'y':''}"><strong>Fan lists</strong><em>${p.fan?'Yes':'No'}</em>${p.fan||'None read'}</div><div class="${p.prize?'y':''}" style="grid-column:1/-1"><strong>Major prize</strong><em>${p.prize?'Yes':'None found'}</em>${p.prize||''}</div></div><h3>Authors</h3>${p.a.map(([n,r])=>`<p>${n} <span class="role ${r}">${R[r]}</span></p>`).join('')}`}
+ if(k=='p'){const p=P[i];h=`<h2 id="dt">${p.t}</h2>${big(p)}<p>${p.w}, ${p.y}</p><p><b>Provisional:</b> has ${[p.sale,p.fan,p.prize].filter(Boolean).length} of 3 early signals.</p><div class="ts"><div class="${p.sale?'y':''}"><strong>Sales</strong><em>${p.sale?'Yes':'No data'}</em>${p.sale?`<a href="${p.url}">${p.sale} sold</a>`:'No figure confirmed'}</div><div class="${p.fan?'y':''}"><strong>Fan lists</strong><em>${p.fan?'Yes':'No'}</em>${p.fan||'None read'}</div><div class="${p.prize?'y':''}" style="grid-column:1/-1"><strong>Major prize</strong><em>${p.prize?'Yes':'None found'}</em>${p.prize||''}</div></div><h3>Authors</h3>${p.a.map(([n,r])=>`<p>${n} <span class="role ${r}">${R[r]}</span></p>`).join('')}`}
  $('dc').innerHTML=h;$('bk').style.visibility=hist.length>1?'':'hidden';if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const go=(k,i)=>{hist.push([k,i]);sheet(k,i)};
 $('dlg').addEventListener('close',()=>hist=[]);
@@ -890,7 +931,7 @@ $('noinf').textContent=D.filter(a=>a.inf==null).length;
 $('sc').innerHTML=[...S,...Object.values(U)].map(([t,u])=>`<a href="${u}">${t}</a>`).join(', ')+'.';
 window.D=D;window.S1=S1;
 // a missing cover leaves the letter tile; if none can load (offline, or a host that blocks images) the list stays as it was
-document.addEventListener('error',e=>{if(e.target.tagName=='IMG'){const f=e.target.closest('figure');(f||e.target).remove()}},true);
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG'){const g=e.target;if(!g.dataset.r){g.dataset.r=1;setTimeout(()=>g.src+='&r=1',1500);return}const f=e.target.closest('figure');(f||e.target).remove()}},true);
 for(const n of['Blacksad','Thorgal','Persepolis','Astérix']){const i=new Image;i.referrerPolicy='no-referrer';i.onload=()=>document.documentElement.classList.add('cov');i.src=cvs(S1.find(z=>z.t==n))}
 let b0=3;try{b0=+localStorage.getItem('bar')}catch{}
 setBar([3,5,10,20].includes(b0)?b0:3);
